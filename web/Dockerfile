@@ -1,5 +1,5 @@
 # Production image for the Next.js website.
-# Build from the repo root:  docker build -f web/Dockerfile -t field-tested-web .
+# Build from the repo root:  docker build -f web/Dockerfile -t gen-ai-starter-web .
 FROM node:24-alpine AS deps
 WORKDIR /app/web
 RUN corepack enable

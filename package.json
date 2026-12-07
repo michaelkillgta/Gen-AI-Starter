@@ -1,5 +1,5 @@
 {
-  "name": "field-tested",
+  "name": "gen-ai-starter",
   "private": true,
   "scripts": {
     "dev": "concurrently -k -n db,web -c gray,cyan \"pnpm db:wsl\" \"pnpm dev:web\"",

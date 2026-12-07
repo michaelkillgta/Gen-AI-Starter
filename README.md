@@ -1,4 +1,4 @@
-# Field Tested
+# GenAI Starter
 
 AI tools, tracks and honest verdicts for freshers and students in India.
 
@@ -28,11 +28,11 @@ One-time setup: `wsl --install -d Ubuntu-24.04`, then inside Ubuntu `sudo apt in
 
 - Website: http://localhost:3001 (style guide: /styleguide)
 - REST: http://localhost:3001/api/health, /api/tools, /api/tracks, /api/posts, /api/weekly, /api/challenge
-- Database: PostgreSQL on `localhost:5433` (user `fieldtested`, password `fieldtested_dev`)
+- Database: PostgreSQL on `localhost:5433` (user `genai`, password `genai_dev`)
 
 `pnpm check` runs lint and type checks. `pnpm test` runs the unit tests and the screen
 tests (every page at 375/768/1024/1440 with accessibility checks, plus the forms and admin),
-against the `fieldtested_test` database, which they empty first.
+against the `genai_test` database, which they empty first.
 
 Form signups are in the database; the admin area (/admin) shows them and exports CSV.
 

@@ -108,7 +108,7 @@ test.describe("admin: signed in", () => {
       page.waitForEvent("download"),
       page.getByRole("link", { name: "Download CSV" }).click(),
     ]);
-    expect(download.suggestedFilename()).toMatch(/^field-tested-waitlist-\d{4}-\d{2}-\d{2}\.csv$/);
+    expect(download.suggestedFilename()).toMatch(/^gen-ai-starter-waitlist-\d{4}-\d{2}-\d{2}\.csv$/);
     const csv = fs.readFileSync((await download.path())!, "utf8");
     expect(csv).toContain("#,Name,WhatsApp,Email,Joined");
     expect(csv).toContain("Admin Test Person");

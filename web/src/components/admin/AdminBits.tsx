@@ -22,7 +22,7 @@ export function NotSetUp() {
     <div className={styles.notice} role="status">
       <strong>Admin not set up yet: run pnpm admin:password</strong>
       <span>
-        Run it in a terminal in the <code>field-tested</code> folder and choose a password (at least 12 characters), then
+        Run it in a terminal in the <code>Gen-AI-Starter</code> folder and choose a password (at least 12 characters), then
         restart the site. On Vercel, add the hash it prints as <code>ADMIN_PASSWORD_HASH</code> and redeploy.
       </span>
     </div>
@@ -34,7 +34,7 @@ export function Unreachable() {
     <div className={styles.notice} role="alert">
       <strong>The database isn&apos;t reachable.</strong>
       <span>
-        Locally, start it with <code>pnpm dev</code> in the <code>field-tested</code> folder. On Vercel, check{" "}
+        Locally, start it with <code>pnpm dev</code> in the <code>Gen-AI-Starter</code> folder. On Vercel, check{" "}
         <code>DATABASE_URL</code>. Then reload this page.
       </span>
     </div>

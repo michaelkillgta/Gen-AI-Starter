@@ -1,6 +1,6 @@
 # Going live: step-by-step
 
-This runbook puts Field Tested on the internet: one small Linux server running the
+This runbook puts GenAI Starter on the internet: one small Linux server running the
 website, the API and the database in Docker, with Cloudflare in front. Nothing on the
 server is open to the internet except SSH.
 
@@ -11,7 +11,7 @@ Cloudflare's free plan is enough.
 
 | Item | Where | Notes |
 |---|---|---|
-| A domain | Any registrar (e.g. Cloudflare Registrar, GoDaddy, Namecheap) | e.g. `fieldtested.in` |
+| A domain | Any registrar (e.g. Cloudflare Registrar, GoDaddy, Namecheap) | e.g. `genaistarter.in` |
 | A Cloudflare account | cloudflare.com (free) | The domain's DNS moves here |
 | A server | A VPS in or near India (e.g. DigitalOcean Bangalore, Hetzner Singapore, AWS Lightsail Mumbai) | **Ubuntu 24.04, 2 GB RAM, 1–2 vCPU, 40 GB disk** |
 | Your laptop's SSH key | `ssh-keygen -t ed25519` if you don't have one | Added when creating the server |
@@ -52,7 +52,7 @@ echo '/swapfile none swap sw 0 0' >> /etc/fstab
 
 ## 4. Create the tunnel
 
-1. Cloudflare → **Zero Trust** → Networks → **Tunnels** → Create a tunnel → **Cloudflared** → name it `field-tested`.
+1. Cloudflare → **Zero Trust** → Networks → **Tunnels** → Create a tunnel → **Cloudflared** → name it `gen-ai-starter`.
 2. On the "Install connector" screen, copy the **token**: the long string after `--token`. You don't need to run their install command.
 3. Add public hostnames: `yoursite.in` → `HTTP` → `web:3000`, and the same for `www.yoursite.in`.
 4. Follow `infra/cloudflare/README.md` for SSL, cache rules, firewall and Turnstile.
@@ -61,8 +61,8 @@ echo '/swapfile none swap sw 0 0' >> /etc/fstab
 
 ```bash
 ssh root@SERVER-IP
-git clone https://github.com/michaelkillgta/field-tested.git /opt/field-tested
-cd /opt/field-tested
+git clone https://github.com/michaelkillgta/Gen-AI-Starter.git /opt/gen-ai-starter
+cd /opt/gen-ai-starter
 cp .env.production.example .env.production
 nano .env.production        # fill in SITE_URL, POSTGRES_PASSWORD (openssl rand -base64 32), CLOUDFLARE_TUNNEL_TOKEN, Turnstile keys
 chmod 600 .env.production
@@ -85,9 +85,9 @@ Private repo: `git clone` needs access. Either add the server's SSH key as a rea
 ## 6. Backups (do this on day one)
 
 ```bash
-cp infra/backup/backup.sh /usr/local/bin/field-tested-backup && chmod +x /usr/local/bin/field-tested-backup
-echo "30 2 * * * root cd /opt/field-tested && /usr/local/bin/field-tested-backup >> /var/log/field-tested-backup.log 2>&1" > /etc/cron.d/field-tested-backup
-/usr/local/bin/field-tested-backup      # run once now to check
+cp infra/backup/backup.sh /usr/local/bin/gen-ai-starter-backup && chmod +x /usr/local/bin/gen-ai-starter-backup
+echo "30 2 * * * root cd /opt/gen-ai-starter && /usr/local/bin/gen-ai-starter-backup >> /var/log/gen-ai-starter-backup.log 2>&1" > /etc/cron.d/gen-ai-starter-backup
+/usr/local/bin/gen-ai-starter-backup      # run once now to check
 ```
 
 Restore steps: `infra/backup/README.md`.
@@ -99,7 +99,7 @@ Content (tools, deep dives, posts, Weekly issues) lives in `api/seed/*.json`. To
 ```bash
 # on your laptop: edit api/seed/…, commit, push
 ssh root@SERVER-IP
-cd /opt/field-tested && git pull
+cd /opt/gen-ai-starter && git pull
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 docker compose -f docker-compose.prod.yml --env-file .env.production exec api /app/api seed
 ```
@@ -112,7 +112,7 @@ minutes, or straight away if you purge the Cloudflare cache.
 Every deploy is a git commit, so going back means checking out the previous one:
 
 ```bash
-cd /opt/field-tested
+cd /opt/gen-ai-starter
 git log --oneline | head          # find the last good commit
 git checkout <commit>
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build

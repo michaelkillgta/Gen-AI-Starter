@@ -3,7 +3,7 @@
 // docs/decisions.md). On a machine with Docker, `docker compose up -d db` works too.
 //
 //   node scripts/db.mjs          start (creates the cluster and database on first run)
-//   node scripts/db.mjs test     start and create the throwaway "fieldtested_test" database too
+//   node scripts/db.mjs test     start and create the throwaway "genai_test" database too
 //
 // Data lives outside OneDrive (a live database must not be synced while running).
 import fs from "node:fs";
@@ -13,10 +13,10 @@ import path from "node:path";
 import EmbeddedPostgres from "embedded-postgres";
 import pg from "pg";
 
-const dataDir = process.env.PGDATA_DIR ?? path.join(os.homedir(), ".cache", "field-tested-pgdata");
+const dataDir = process.env.PGDATA_DIR ?? path.join(os.homedir(), ".cache", "gen-ai-starter-pgdata");
 const port = Number(process.env.PGPORT ?? 5433);
-const user = "fieldtested";
-const password = "fieldtested_dev"; // local development only
+const user = "genai";
+const password = "genai_dev"; // local development only
 
 const server = new EmbeddedPostgres({
   databaseDir: dataDir,
@@ -35,7 +35,7 @@ if (fresh) {
 }
 await server.start();
 
-const wanted = ["fieldtested", ...(process.argv.includes("test") ? ["fieldtested_test"] : [])];
+const wanted = ["genai", ...(process.argv.includes("test") ? ["genai_test"] : [])];
 const admin = new pg.Client({ host: "127.0.0.1", port, user, password, database: "postgres" });
 await admin.connect();
 for (const name of wanted) {

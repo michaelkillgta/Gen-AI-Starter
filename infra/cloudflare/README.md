@@ -59,5 +59,5 @@ Rules → Redirect Rules → "Redirect from WWW to root", status 301, keep the q
 - [ ] Waitlist form works, and the counter goes up
 - [ ] Turnstile widget visible on forms
 - [ ] `http://SERVER-IP:3000` and `:8080` do **not** respond from outside (no open ports)
-- [ ] Nightly backup ran (`ls /var/backups/field-tested`)
+- [ ] Nightly backup ran (`ls /var/backups/gen-ai-starter`)
 - [ ] Submit the sitemap in Google Search Console

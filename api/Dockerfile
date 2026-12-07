@@ -1,5 +1,5 @@
 # Production image for the Rust API (small Debian runtime, non-root).
-# Build from the repo root:  docker build -f api/Dockerfile -t field-tested-api .
+# Build from the repo root:  docker build -f api/Dockerfile -t gen-ai-starter-api .
 FROM rust:1-bookworm AS build
 WORKDIR /src/api
 # Cache dependencies separately from our code.
