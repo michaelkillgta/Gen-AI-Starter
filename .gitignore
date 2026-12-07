@@ -7,6 +7,9 @@ web/out/
 web/test-results/
 web/playwright-report/
 
+# local dev logs (can contain LAN addresses and machine paths)
+*.log
+
 # local secrets
 .env
 .env.local
