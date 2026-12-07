@@ -13,16 +13,16 @@ if [ -z "$PGBIN" ]; then
   echo "db: PostgreSQL isn't installed in Ubuntu. Run: sudo apt install -y postgresql" >&2
   exit 1
 fi
-DATA=${PGDATA_DIR:-$HOME/.local/share/field-tested-pgdata}
+DATA=${PGDATA_DIR:-$HOME/.local/share/gen-ai-starter-pgdata}
 PORT=${PGPORT:-5433}
-SOCK=$HOME/.cache/field-tested-pgsock
+SOCK=$HOME/.cache/gen-ai-starter-pgsock
 mkdir -p "$SOCK"
 
 if [ ! -f "$DATA/PG_VERSION" ]; then
   echo "db: creating cluster in $DATA"
   pw=$(mktemp)
-  echo fieldtested_dev >"$pw" # local development only
-  "$PGBIN/initdb" -D "$DATA" -U fieldtested --pwfile="$pw" -A scram-sha-256 -E UTF8 --locale=C >/dev/null
+  echo genai_dev >"$pw" # local development only
+  "$PGBIN/initdb" -D "$DATA" -U genai --pwfile="$pw" -A scram-sha-256 -E UTF8 --locale=C >/dev/null
   rm -f "$pw"
 fi
 
@@ -32,11 +32,11 @@ fi
 "$PGBIN/pg_ctl" -D "$DATA" -l "$DATA/server.log" -w \
   -o "-p $PORT -k $SOCK -c listen_addresses=localhost" start >/dev/null
 
-export PGPASSWORD=fieldtested_dev
-for db in fieldtested fieldtested_test; do
-  if ! "$PGBIN/psql" -h localhost -p "$PORT" -U fieldtested -d postgres -tAc \
+export PGPASSWORD=genai_dev
+for db in genai genai_test; do
+  if ! "$PGBIN/psql" -h localhost -p "$PORT" -U genai -d postgres -tAc \
     "SELECT 1 FROM pg_database WHERE datname = '$db'" | grep -q 1; then
-    "$PGBIN/createdb" -h localhost -p "$PORT" -U fieldtested "$db"
+    "$PGBIN/createdb" -h localhost -p "$PORT" -U genai "$db"
     echo "db: created database $db"
   fi
 done

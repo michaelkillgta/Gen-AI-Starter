@@ -3,18 +3,18 @@
 services:
   db:
     image: pgvector/pgvector:pg17
-    container_name: field-tested-db
+    container_name: gen-ai-starter-db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: fieldtested
-      POSTGRES_PASSWORD: fieldtested_dev
-      POSTGRES_DB: fieldtested
+      POSTGRES_USER: genai
+      POSTGRES_PASSWORD: genai_dev
+      POSTGRES_DB: genai
     ports:
       - "5433:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U fieldtested -d fieldtested"]
+      test: ["CMD-SHELL", "pg_isready -U genai -d genai"]
       interval: 3s
       timeout: 3s
       retries: 20

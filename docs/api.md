@@ -65,7 +65,7 @@ pnpm export waitlist > waitlist.csv      # also: subscribers, suggestions, conta
 
 | Command | What it does |
 |---|---|
-| `pnpm db` | Local PostgreSQL 17 on port 5433 (creates `fieldtested` and `fieldtested_test`) |
+| `pnpm db` | Local PostgreSQL 17 on port 5433 (creates `genai` and `genai_test`) |
 | `pnpm db:docker` | Same, using Docker (`docker-compose.yml`, with pgvector) |
 | `pnpm db:seed` | Load `api/seed/*.json` into Postgres (safe to repeat; signups untouched) |
 | `pnpm db:import-files` | Copy `api/data/*.json` signups into Postgres, keeping waitlist positions |

@@ -21,7 +21,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ table: string 
   return new Response(body, {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="field-tested-${table}-${date}.csv"`,
+      "content-disposition": `attachment; filename="gen-ai-starter-${table}-${date}.csv"`,
       "cache-control": "no-store",
       "x-robots-tag": "noindex",
     },

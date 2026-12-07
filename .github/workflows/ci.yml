@@ -34,14 +34,16 @@ jobs:
       db:
         image: pgvector/pgvector:pg17
         env:
-          POSTGRES_USER: fieldtested
-          POSTGRES_PASSWORD: fieldtested_dev
-          POSTGRES_DB: fieldtested_test
+          POSTGRES_USER: genai
+          POSTGRES_PASSWORD: genai_dev
+          POSTGRES_DB: genai_test
         ports: ["5432:5432"]
+        # Pass -d. Without it pg_isready checks a database named after the user
+        # (`genai`), which this job never creates (POSTGRES_DB is genai_test).
         options: >-
-          --health-cmd "pg_isready -U fieldtested" --health-interval 3s --health-timeout 3s --health-retries 20
+          --health-cmd "pg_isready -U genai -d genai_test" --health-interval 3s --health-timeout 3s --health-retries 20
     env:
-      DATABASE_URL: postgres://fieldtested:fieldtested_dev@localhost:5432/fieldtested_test
+      DATABASE_URL: postgres://genai:genai_dev@localhost:5432/genai_test
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

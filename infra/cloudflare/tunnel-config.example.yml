@@ -2,8 +2,8 @@
 # Only needed if you prefer a config file. Replace every value in <angle brackets>.
 #
 #   cloudflared tunnel login
-#   cloudflared tunnel create field-tested        # prints the tunnel id and writes <id>.json
-#   cloudflared tunnel route dns field-tested yoursite.in
+#   cloudflared tunnel create gen-ai-starter        # prints the tunnel id and writes <id>.json
+#   cloudflared tunnel route dns gen-ai-starter yoursite.in
 #
 # Then run cloudflared with:  tunnel --config /etc/cloudflared/config.yml run
 

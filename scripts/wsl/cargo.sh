@@ -13,7 +13,7 @@ if ! command -v cargo >/dev/null; then
 fi
 
 cd "$(dirname "$0")/../../api"
-export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$HOME/.cache/field-tested-target}
+export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$HOME/.cache/gen-ai-starter-target}
 # Inside WSL, listen on all of WSL's own addresses so Windows reaches it at
 # localhost:8080 (WSL forwards it). WSL's network is private to this laptop.
 export API_BIND=${WSL_API_BIND:-0.0.0.0:8080}

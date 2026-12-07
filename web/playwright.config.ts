@@ -11,11 +11,11 @@ export const screens = [
 ] as const;
 
 const port = 3100;
-// The tests use their own database (fieldtested_test, created by `pnpm db`), never
+// The tests use their own database (genai_test, created by `pnpm db`), never
 // the dev one, so test signups don't end up behind the dev site. It is re-seeded
 // before every run.
 const databaseUrl =
-  process.env.E2E_DATABASE_URL ?? "postgres://fieldtested:fieldtested_dev@127.0.0.1:5433/fieldtested_test";
+  process.env.E2E_DATABASE_URL ?? "postgres://genai:genai_dev@127.0.0.1:5433/genai_test";
 
 /** Admin password for the throwaway test site only (tests/screens/admin.spec.ts). */
 export const E2E_ADMIN_PASSWORD = "e2e-only admin password";
