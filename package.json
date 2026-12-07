@@ -1,6 +1,7 @@
 {
   "name": "field-tested",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "concurrently -k -n db,web -c gray,cyan \"pnpm db:wsl\" \"pnpm dev:web\"",
     "dev:windows": "concurrently -k -n db,web -c gray,cyan \"pnpm db\" \"pnpm dev:web\"",
